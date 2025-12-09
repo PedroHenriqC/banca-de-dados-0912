@@ -50,6 +50,7 @@ insert into funcionario(codFuncionario, nomeFuncionario, cargo, salarioHora) val
 insert into projeto(codProjeto, nomeProjeto, dataInicio, statusProjeto) values (1, "Blog Simples", "2025-07-25", "Em Andamento");
 insert into projeto(codProjeto, nomeProjeto, dataInicio, statusProjeto) values (2, "E-commerce Básico", "2025-10-12", "Em Andamento");
 insert into projeto(codProjeto, nomeProjeto, dataInicio, statusProjeto) values (3, "API REST completa", "2025-04-21", "concluído");
+insert into projeto(codProjeto, nomeProjeto, dataInicio, statusProjeto) values (4, "Controle Financeiro Pessoal", "2024-10-21", "Pendente");
 
 insert into tecnologia(nomeTecnologia, descricao) values ("JavaScript","Linguagem para web.");
 insert into tecnologia(nomeTecnologia, descricao) values ("Node.js","JavaScript no servidor.");
@@ -76,6 +77,10 @@ describe projeto_tecnologia;
 update funcionario
 set salarioHora =65.00
 where codFuncionario between 1 and 5;
+
+set sql_safe_updates = 0;
+
+delete from projeto where statusProjeto = 'Pendente';
 
 
 select*from projeto;
